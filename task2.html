@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intermediate HTML, CSS, and JavaScript</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background: #f4f9f9;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: #008080;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Layout */
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Contact Form */
+    form .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.2rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #008080;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #006666;
+    }
+
+    #formMsg {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+
+    /* Tabs */
+    .tab-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-buttons button {
+      flex: 1;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 6px;
+      background: #e6f7f7;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab-buttons button.active {
+      background: #008080;
+      color: white;
+    }
+
+    .tab-content.hidden {
+      display: none;
+    }
+
+    /* To-Do List */
+    .todo-input {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #taskInput {
+      flex: 1;
+    }
+
+    #taskList {
+      list-style: none;
+    }
+
+    #taskList li {
+      background: #e6f7f7;
+      padding: 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #taskList button {
+      width: auto;
+      background: #ff4d4d;
+    }
+
+    #taskList button:hover {
+      background: #cc0000;
+    }
+
+    /* Image Gallery */
+    .gallery-input {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #galleryGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.8rem;
+    }
+
+    #galleryGrid div {
+      position: relative;
+    }
+
+    #galleryGrid img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    #galleryGrid button {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #ff4d4d;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #008080;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>My Web Project</h1>
+    <nav>
+      <ul>
+        <li><a href="#form">Contact Form</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Contact Form -->
+    <section id="form" class="card">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Write your message" required></textarea>
+        </div>
+        <button type="submit">Submit</button>
+        <p id="formMsg"></p>
+      </form>
+    </section>
+
+    <!-- To-Do List + Gallery -->
+    <section id="features" class="card">
+      <h2>Interactive Features</h2>
+      <div class="tab-buttons">
+        <button id="todoTab" class="active">To-Do List</button>
+        <button id="galleryTab">Image Gallery</button>
+      </div>
+
+      <!-- To-Do List -->
+      <div id="todoSection" class="tab-content">
+        <div class="todo-input">
+          <input type="text" id="taskInput" placeholder="Add a new task">
+          <button id="addTask">Add</button>
+        </div>
+        <ul id="taskList"></ul>
+      </div>
+
+      <!-- Image Gallery -->
+      <div id="gallerySection" class="tab-content hidden">
+        <div class="gallery-input">
+          <input type="text" id="imgUrl" placeholder="Enter image URL">
+          <button id="addImage">Add Image</button>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built by me using HTML, CSS & JavaScript</p>
+  </footer>
+
+  <script>
+    // ------------------ Contact Form Validation ------------------
+    const form = document.getElementById("contactForm");
+    const formMsg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        formMsg.textContent = "⚠ Please fill in all fields!";
+        formMsg.style.color = "red";
+        return;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        formMsg.textContent = "⚠ Please enter a valid email!";
+        formMsg.style.color = "red";
+        return;
+      }
+
+      formMsg.textContent = "✅ Form submitted successfully!";
+      formMsg.style.color = "green";
+      form.reset();
+    });
+
+    // ------------------ Tabs (To-Do List / Gallery) ------------------
+    const todoTab = document.getElementById("todoTab");
+    const galleryTab = document.getElementById("galleryTab");
+    const todoSection = document.getElementById("todoSection");
+    const gallerySection = document.getElementById("gallerySection");
+
+    todoTab.addEventListener("click", () => {
+      todoTab.classList.add("active");
+      galleryTab.classList.remove("active");
+      todoSection.classList.remove("hidden");
+      gallerySection.classList.add("hidden");
+    });
+
+    galleryTab.addEventListener("click", () => {
+      galleryTab.classList.add("active");
+      todoTab.classList.remove("active");
+      gallerySection.classList.remove("hidden");
+      todoSection.classList.add("hidden");
+    });
+
+    // ------------------ To-Do List with LocalStorage ------------------
+    const addTaskBtn = document.getElementById("addTask");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      taskList.innerHTML = "";
+      tasks.forEach(task => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${task}
+          <button onclick="removeTask(this)">❌</button>
+        `;
+        taskList.appendChild(li);
+      });
+    }
+
+    addTaskBtn.addEventListener("click", () => {
+      const taskText = taskInput.value.trim();
+      if (!taskText) return;
+
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.push(taskText);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+
+      loadTasks();
+      taskInput.value = "";
+    });
+
+    function removeTask(button) {
+      const taskText = button.parentElement.firstChild.textContent.trim();
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks = tasks.filter(t => t !== taskText);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      loadTasks();
+    }
+
+    // ------------------ Image Gallery with LocalStorage ------------------
+    const addImageBtn = document.getElementById("addImage");
+    const imgUrlInput = document.getElementById("imgUrl");
+    const galleryGrid = document.getElementById("galleryGrid");
+
+    function loadImages() {
+      const images = JSON.parse(localStorage.getItem("images")) || [];
+      galleryGrid.innerHTML = "";
+      images.forEach(url => {
+        const div = document.createElement("div");
+        div.innerHTML = `
+          <img src="${url}" alt="Gallery Image">
+          <button onclick="removeImage(this, '${url}')">❌</button>
+        `;
+        galleryGrid.appendChild(div);
+      });
+    }
+
+    addImageBtn.addEventListener("click", () => {
+      const url = imgUrlInput.value.trim();
+      if (!url) return;
+
+      const images = JSON.parse(localStorage.getItem("images")) || [];
+      images.push(url);
+      localStorage.setItem("images", JSON.stringify(images));
+
+      loadImages();
+      imgUrlInput.value = "";
+    });
+
+    function removeImage(button, url) {
+      let images = JSON.parse(localStorage.getItem("images")) || [];
+      images = images.filter(img => img !== url);
+      localStorage.setItem("images", JSON.stringify(images));
+      loadImages();
+    }
+
+    // ------------------ Load data on page load ------------------
+    window.onload = () => {
+      loadTasks();
+      loadImages();
+    };
+  </script>
+</body>
+</html>
